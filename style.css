@@ -1,0 +1,30 @@
+
+:root{
+  --bg:#0e1116; --card:#151a22; --muted:#9aa3af; --text:#e5e7eb; --accent:#60a5fa;
+  --ok:#34d399; --warn:#f59e0b; --danger:#ef4444; --border:#2a3140;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#34d399)}
+.brand h1{margin:0;font-size:18px;font-weight:700}
+.nav a{margin-left:16px;padding:8px 12px;border:1px solid var(--border);border-radius:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin:14px 0}
+.grid{display:grid;gap:16px}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn{display:inline-block;background:var(--accent);color:#0b1020;padding:10px 14px;border-radius:12px;font-weight:700;border:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.input, select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0f131a;color:var(--text)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+.kpi{display:flex;flex-direction:column;gap:6px}
+.kpi .value{font-size:24px;font-weight:800}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.footer{color:var(--muted);font-size:12px;padding:24px 0;border-top:1px solid var(--border);margin-top:24px}
+.notice{font-size:14px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.hidden{display:none}

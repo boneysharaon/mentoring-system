@@ -1,0 +1,45 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Reports</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="mentor.html">Mentor</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+
+    <div class="card">
+      <div class="grid cols-4">
+        <div><label>Roll</label><input id="filterRoll" class="input" placeholder="e.g., FB101"></div>
+        <div><label>Batch</label><input id="filterBatch" class="input" placeholder="e.g., A1"></div>
+        <div><label>Division</label><input id="filterDivision" class="input" placeholder="e.g., A"></div>
+        <div><label>Mentor</label><input id="filterMentor" class="input" placeholder="Name"></div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn" onclick="loadReportsPage()">Search</button>
+      </div>
+      <hr>
+      <table class="table">
+        <thead><tr>
+          <th>Roll</th><th>Name</th><th>Batch</th><th>Attendance%</th><th>Academics%</th><th>Mentor</th><th>Sessions Done</th><th>Print</th>
+        </tr></thead>
+        <tbody id="reportsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

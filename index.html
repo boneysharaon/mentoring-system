@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Mentoring System — Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Yashwantrao Bhonsale Institute of Technology, Sawantwadi</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="mentor.html">Mentor</a>
+        <a href="admin.html">Admin</a>
+        <a href="reports.html">Reports</a>
+        <a href="help.html">Help</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+
+    <div class="card">
+      <h2>Digital Mentoring System — First Year Engineering</h2>
+      <p class="notice">Welcome! Use the quick actions below. Make sure you have deployed the Apps Script Web App and pasted its URL into <code>web/script.js</code>.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Mentor Portal</h3>
+          <p>Manage sessions, update attendance/academics, and print student reports.</p>
+          <button class="btn" onclick="go('mentor.html')">Open Mentor</button>
+        </div>
+        <div class="card">
+          <h3>Admin Portal</h3>
+          <p>Oversee batches, configure sessions, and view analytics.</p>
+          <button class="btn" onclick="go('admin.html')">Open Admin</button>
+        </div>
+        <div class="card">
+          <h3>Reports</h3>
+          <p>Search and print full summaries by student, batch, division, or mentor.</p>
+          <button class="btn" onclick="go('reports.html')">Open Reports</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">© <span id="year"></span> YBIT • Digital Mentoring System
+      <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Minimal example: show totals via reports API
+      try{
+        const data = await api('/getAdminOverview', {});
+        document.getElementById('totDiv').textContent = data.totals?.divisions ?? '-';
+        document.getElementById('totBat').textContent = data.totals?.batches ?? '-';
+        document.getElementById('totStu').textContent = data.totals?.students ?? '-';
+        document.getElementById('totSess').textContent = data.totals?.sessionsCompleted ?? '-';
+      }catch(_){}
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Admin Portal</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="admin.html">Admin</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+    </div>
+
+    <div class="card">
+      <div class="grid cols-4">
+        <div class="card kpi"><span class="badge">Divisions</span><div class="value" id="totDiv">-</div></div>
+        <div class="card kpi"><span class="badge">Batches</span><div class="value" id="totBat">-</div></div>
+        <div class="card kpi"><span class="badge">Students</span><div class="value" id="totStu">-</div></div>
+        <div class="card kpi"><span class="badge">Sessions Done</span><div class="value" id="totSess">-</div></div>
+      </div>
+      <p class="notice">Use the Google Sheet to manage mentors, students, and session windows. This portal reads live numbers.</p>
+    </div>
+  </div>
+</body>
+</html>

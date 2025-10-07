@@ -1,0 +1,88 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentor Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = new URLSearchParams(location.search).get('session');
+      if(session){
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('sessionPage').classList.remove('hidden');
+        loadSessionPage();
+      }else{
+        loadMentorDashboard();
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <h1>Mentor Portal</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="mentor.html">Mentor</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+    </div>
+
+    <div id="dashboard" class="card">
+      <div class="grid cols-3">
+        <div class="card kpi">
+          <span class="badge">Mentor</span>
+          <div class="value" id="mentorName">—</div>
+          <div class="notice">Welcome back</div>
+        </div>
+        <div class="card kpi">
+          <span class="badge">Batch</span>
+          <div class="value" id="mentorBatchText">—</div>
+          <div class="notice">Division / Batch</div>
+        </div>
+        <div class="card kpi">
+          <span class="badge">KPIs</span>
+          <div class="value"><span id="kpiStudents">0</span> students</div>
+          <div class="notice"><span id="kpiSessions">0</span> sessions completed</div>
+        </div>
+      </div>
+
+      <h3>Sessions</h3>
+      <table class="table">
+        <thead><tr><th>#</th><th>Window</th><th>Done?</th><th>Action</th></tr></thead>
+        <tbody id="sessionsTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="sessionPage" class="card hidden">
+      <h2 id="sessionTitle">Session</h2>
+      <div class="grid cols-3">
+        <div>
+          <label>Batch</label>
+          <select id="mentorBatch" class="input"></select>
+        </div>
+        <div>
+          <label>Tips</label>
+          <div class="notice">Enter Attendance% and Academics% (0–100). Add concise remarks & advice.</div>
+        </div>
+        <div style="text-align:right">
+          <button class="btn" onclick="saveSession()">Save Session</button>
+        </div>
+      </div>
+      <hr>
+      <table class="table">
+        <thead>
+          <tr><th>Roll</th><th>Name</th><th>Attendance%</th><th>Academics%</th><th>Remarks</th><th>Advice</th></tr>
+        </thead>
+        <tbody id="sessionTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
