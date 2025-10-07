@@ -6,7 +6,7 @@ const CONFIG = {
 };
 
 async function api(path, payload=null, method='POST'){
-  const url = CONFIG.BASE_URL + path;
+  const url = CONFIG.BASE_URL + '?path=' + encodeURIComponent(path);
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), CONFIG.TIMEOUT);
   try{
